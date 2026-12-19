@@ -25,3 +25,20 @@ Tentativas de desprova: Host em forma decimal e hexadecimal, Origin com lista, t
 - Correção na geometria, sem esconder conteúdo: coluna `minmax(0, 1fr)`, `min-width: 0` no cartão e nos filhos do formulário, trilhas do formulário com `minmax(min(220px, 100%), 1fr)`, `pre` com `max-width: 100%` e título com quebra de palavra longa.
 - Evidência depois, servindo `docs/` localmente nos 3 tamanhos: overflow horizontal zero, console com zero erros e screenshot mobile olhado com a rubrica de sobreposição, corte e overflow: limpo.
 - Regressão nomeada pelo erro: `tests/test_regressao_overflow_2026_12_19.py`.
+
+## Revisão de baseline visual 2026-12-19 (AUD-02)
+
+- Causa do gate visual vermelho no HEAD `f9c5e81`: a correção de
+  overflow `dbfa028` mudou a geometria, mas as baselines de tablet e
+  mobile continuaram com 886px de largura, a largura antiga com
+  overflow. Com a página corrigida, a captura sai com 768px no tablet
+  e 390px no mobile, o tamanho difere da baseline e a diferença
+  calculada é 100%. O desktop não mudou e seguiu dentro da tolerância.
+- Revisão visual registrada: capturas novas geradas com o mesmo
+  Playwright, Chromium e fonte DejaVu do CI e olhadas uma a uma.
+  Tablet 768x2176 e mobile 390x3442 sem overflow, sem sobreposição e
+  sem corte, formulário em duas colunas no tablet e empilhado no
+  mobile. Desktop regenerado saiu byte a byte igual ao anterior,
+  provando o mesmo ambiente de renderização.
+- Baselines de tablet e mobile atualizadas para as capturas revistas.
+  Tolerância de 2% e script de regressão sem alteração.
