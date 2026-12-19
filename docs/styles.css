@@ -100,6 +100,9 @@ pre {
 }
 a { color: var(--cobre-escuro); font-weight: 700; }
 footer { max-width: 960px; margin: 0 auto; padding: var(--espaco-2) var(--espaco-2) var(--espaco-4); color: var(--grafite-suave); }
+@media (max-width: 900px) {
+  form { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 640px) {
   .topo { flex-direction: column; align-items: flex-start; }
   form { grid-template-columns: 1fr; }
