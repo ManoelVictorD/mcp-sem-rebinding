@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Teclado em uso (ESP-16): ancora skip link com alvo real, foco visivel
 e movimento reduzido no HTML da demonstracao. Falha se regredir."""
+
 import re
 import sys
 from pathlib import Path

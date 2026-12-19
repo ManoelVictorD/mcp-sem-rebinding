@@ -4,6 +4,7 @@ A coluna da grade de `main` era dimensionada pelo conteúdo mínimo do
 cartão (formulário e `pre`), e a seção do simulador saía da tela:
 +118px no tablet e +496px no mobile na captura ao vivo.
 """
+
 from pathlib import Path
 
 CSS = (Path(__file__).resolve().parents[1] / "docs" / "styles.css").read_text(encoding="utf-8")
