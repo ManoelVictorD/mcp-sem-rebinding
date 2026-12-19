@@ -26,7 +26,7 @@ Nascimento em 19/12/2026. Veredito por especialista: PASSA ou N/A por superfíci
 | ESP-20 Acessibilidade de conteúdo e português | PASSA | Português do Brasil conferido no render, termo técnico explicado onde o olho bate |
 | ESP-21 Cético e revisão independente | PASSA | Segunda verificação sobre evidência bruta registrada na auditoria especializada |
 
-## Onda G5 — classes novas (2026-12-19)
+## Onda G5: classes novas (2026-12-19)
 
 Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 2026-12-19: CodeQL em matriz com todas as linguagens presentes (`javascript-typescript`, `python`), `queries: security-extended` e `category: "/language:${{ matrix.language }}"` por linguagem, para nenhuma linguagem com código ficar sem SAST e nenhum alerta ficar sem fechamento por falta de análise. Scripts `format-check`/`lint-real` sem TOCTOU onde presentes: travessia por `Dirent`, symlink não seguido e leitura pelo descritor (`openSync` + `readFileSync(fd)`), sem `statSync` antes de ler (CodeQL `js/file-system-race`).
 
@@ -36,4 +36,4 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-08 Arsenal aplicado | PASSA | Regras incorporadas: toda linguagem presente entra na matriz CodeQL; workflow desativado é falha a corrigir na mesma passada, nunca estado aceito |
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
-AUD PASSA — Onda G5, 2026-12-19.
+AUD PASSA: Onda G5, 2026-12-19.
