@@ -17,3 +17,11 @@ Nascimento em 19/12/2026. Cada auditor com veredito PASSA ou N/A por superfície
 ## Passada cética independente: 19/12/2026
 
 Tentativas de desprova: Host em forma decimal e hexadecimal, Origin com lista, token com espaço extra, preflight com token válido, corpo acima do teto sem Content-Length, cabeçalho duplicado, HTTP sem token e fora de loopback. Todas recusadas pelos testes nomeados na matriz. Divergência aberta: nenhuma conhecida no nascimento.
+
+## Correção 2026-12-19 (AUD-02)
+
+- HEAD base auditado: `afe5f92d9a6a5274d59ccc992460cf210b9b30d6`.
+- Erro: overflow horizontal real na captura ao vivo, +118px no tablet e +496px no mobile, com a seção do simulador fora da tela. A coluna da grade de `main` era dimensionada pelo conteúdo mínimo do cartão, puxada pelo formulário e pelo bloco `pre`.
+- Correção na geometria, sem esconder conteúdo: coluna `minmax(0, 1fr)`, `min-width: 0` no cartão e nos filhos do formulário, trilhas do formulário com `minmax(min(220px, 100%), 1fr)`, `pre` com `max-width: 100%` e título com quebra de palavra longa.
+- Evidência depois, servindo `docs/` localmente nos 3 tamanhos: overflow horizontal zero, console com zero erros e screenshot mobile olhado com a rubrica de sobreposição, corte e overflow: limpo.
+- Regressão nomeada pelo erro: `tests/test_regressao_overflow_2026_12_19.py`.

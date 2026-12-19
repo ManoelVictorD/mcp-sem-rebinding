@@ -30,6 +30,7 @@ body {
   line-height: 1.55;
 }
 .topo {
+  min-width: 0;
   display: flex;
   gap: var(--espaco-3);
   align-items: center;
@@ -56,8 +57,9 @@ h1 { font-family: var(--fonte-titulo); font-size: 2.6rem; margin: 0.2rem 0; line
 h2 { font-family: var(--fonte-titulo); font-size: 1.5rem; margin-top: 0; }
 .subtitulo { font-size: 1.08rem; max-width: 62ch; }
 .caso { color: var(--grafite-suave); font-size: 0.95rem; }
-main { max-width: 960px; margin: 0 auto; padding: var(--espaco-2); display: grid; gap: var(--espaco-3); }
+main { max-width: 960px; margin: 0 auto; padding: var(--espaco-2); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); }
 .cartao {
+  min-width: 0;
   background: var(--superficie); border: 1px solid var(--borda);
   border-radius: var(--raio); box-shadow: var(--sombra); padding: var(--espaco-3);
 }
@@ -74,12 +76,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 button:active { transform: translateY(1px); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 button.principal { background: var(--grafite); color: var(--fundo); border-color: var(--grafite); font-weight: 700; }
-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espaco-2); align-items: end; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--espaco-2); align-items: end; }
+form > * { min-width: 0; }
 label { display: grid; gap: 0.35rem; font-weight: 700; font-size: 0.92rem; }
 input, select {
   font: inherit; padding: 0.6rem 0.7rem; min-height: 44px;
   border: 1.5px solid var(--grafite-suave); border-radius: 8px; background: #fff; color: var(--grafite);
-  width: 100%;
+  width: 100%; min-width: 0;
 }
 label.caixa { display: flex; align-items: center; gap: 0.6rem; }
 label.caixa input { width: 22px; height: 22px; }
@@ -95,6 +98,7 @@ label.caixa input { width: 22px; height: 22px; }
 .checklist { display: grid; gap: var(--espaco-1); padding-left: 1.2rem; }
 .estado-dados { margin-top: var(--espaco-2); border-top: 1px dashed var(--borda); padding-top: var(--espaco-2); }
 pre {
+  max-width: 100%;
   background: var(--grafite); color: var(--fundo); padding: var(--espaco-2);
   border-radius: 10px; overflow-x: auto; font-family: var(--fonte-codigo); font-size: 0.9rem;
 }
@@ -114,3 +118,8 @@ footer { max-width: 960px; margin: 0 auto; padding: var(--espaco-2) var(--espaco
 @media (prefers-reduced-motion: reduce) {
   * { transition: none; animation: none; }
 }
+
+/* Correção 2026-12-19: a coluna da grade não pode ser dimensionada pelo
+   conteúdo mínimo do cartão (pre e formulário estouravam tablet e mobile). */
+.topo > div { min-width: 0; }
+h1 { overflow-wrap: anywhere; }
