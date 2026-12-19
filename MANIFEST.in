@@ -1,0 +1,2 @@
+include README.md LICENSE CHANGELOG.md
+recursive-include src/mcp_sem_rebinding/data *.json

@@ -1,0 +1,6 @@
+/* Ajustes de acessibilidade: foco visível, alvo de toque e zoom. */
+:focus-visible { outline: 3px solid #1e7a4f; outline-offset: 2px; }
+button, input, select { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none; transition: none; scroll-behavior: auto; }
+}

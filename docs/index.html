@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-sem-rebinding: a fechadura da porta local do seu servidor MCP</title>
+<meta name="description" content="Servidor MCP local endurecido contra DNS rebinding: Host e Origin conferidos, token do dono em tempo constante, CORS negado, teto de corpo e timeout.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+</head>
+<body>
+<header class="topo">
+  <div class="aneis" aria-hidden="true"><span></span><span></span><span></span><span class="miolo"></span></div>
+  <div>
+    <p class="selo">Servidor MCP local, porta conferida</p>
+    <h1>mcp-sem-rebinding</h1>
+    <p class="subtitulo">Escutar em loopback não basta. Um site qualquer aberto no seu navegador pode tentar falar com o servidor local por DNS rebinding. Aqui, Host, Origin e token são conferidos antes de qualquer ferramenta.</p>
+    <p class="caso" id="caso-linha">Caso de referência: CVE-2026-95855, CircleCI MCP. Base versionada 2026.12.19, válida até 18/01/2027.</p>
+  </div>
+</header>
+<main>
+  <section class="cartao" aria-labelledby="titulo-simulador">
+    <h2 id="titulo-simulador">Simule a porta</h2>
+    <p>Monte uma requisição hipotética e veja o veredito na mesma ordem do servidor: método e CORS, Host, Origin, token e corpo. Nenhum token de verdade entra nesta página.</p>
+    <div class="presets" role="group" aria-label="Ataques e chamadas prontas">
+      <button type="button" data-preset="rebinding">DNS rebinding</button>
+      <button type="button" data-preset="origin-externa">Origin externa</button>
+      <button type="button" data-preset="sem-token">Sem token</button>
+      <button type="button" data-preset="preflight">Preflight CORS</button>
+      <button type="button" data-preset="legitima">Chamada legítima</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label>Método
+        <select id="campo-metodo">
+          <option>POST</option><option>GET</option><option>OPTIONS</option><option>PUT</option>
+        </select>
+      </label>
+      <label>Host
+        <input id="campo-host" type="text" value="127.0.0.1:8765" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Origin (vazio para cliente sem navegador)
+        <input id="campo-origin" type="text" value="" placeholder="https://exemplo.com" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Corpo em bytes
+        <input id="campo-corpo" type="number" min="0" max="10000000" value="128">
+      </label>
+      <label class="caixa"><input id="campo-token" type="checkbox" checked> Token válido do dono acompanha</label>
+      <button class="principal" type="submit">Conferir na porta</button>
+    </form>
+    <div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
+      <strong id="veredito-titulo">Aguardando simulação</strong>
+      <p id="veredito-texto">Escolha um ataque pronto ou monte a requisição e confira.</p>
+    </div>
+    <ol id="passos" class="passos" aria-label="Conferências da porta"></ol>
+  </section>
+  <section class="cartao" aria-labelledby="titulo-checklist">
+    <h2 id="titulo-checklist">A fechadura, peça por peça</h2>
+    <ul class="checklist">
+      <li><strong>Host de loopback exato.</strong> Só 127.0.0.1, localhost e [::1], sem forma numérica alternativa, sem ponto final, sem disfarce.</li>
+      <li><strong>Origin conferida quando presente.</strong> Navegador sempre manda Origin em POST. Cliente de linha de comando, sem Origin, entra com Host e token.</li>
+      <li><strong>Token do dono em tempo constante.</strong> Comparação sobre resumos, para o tempo de resposta não entregar quantos caracteres estavam certos.</li>
+      <li><strong>CORS negado por padrão.</strong> Nenhuma resposta carrega Access-Control-Allow-Origin. Preflight recebe recusa.</li>
+      <li><strong>Teto de corpo e timeout.</strong> Corpo acima de 65.536 bytes é cortado na leitura. Requisição tem prazo e limite de concorrência.</li>
+      <li><strong>Auditoria sem segredo.</strong> Cada decisão fica registrada com veredito e resumo. Token nunca entra, nem errado, nem certo.</li>
+    </ul>
+    <div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
+      <p id="estado-dados-texto">Carregando a base versionada do caso.</p>
+      <button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
+    </div>
+  </section>
+  <section class="cartao" aria-labelledby="titulo-uso">
+    <h2 id="titulo-uso">Como usar</h2>
+    <p>Por padrão o servidor fala stdio, sem rede. O HTTP local é opcional e só sobe com token do dono no ambiente:</p>
+    <pre><code>mcp-sem-rebinding --gerar-token
+MCP_SEM_REBINDING_TOKEN=seu-token mcp-sem-rebinding --transport streamable-http --port 8765</code></pre>
+    <p>Ferramentas de exemplo seguras: consultar valores públicos versionados, eco validado, simulação da porta, explicação do caso, saúde do transporte e auditoria. Nenhuma executa comando, lê arquivo arbitrário ou acessa rede.</p>
+    <p><a href="https://github.com/ManoelVictorD/mcp-sem-rebinding">Código, testes e modelo de ameaças no GitHub</a></p>
+  </section>
+</main>
+<footer>
+  <p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
+</footer>
+<script src="frame-buster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

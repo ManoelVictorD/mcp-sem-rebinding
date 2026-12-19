@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/mcp-sem-rebinding/security/advisories/new
+Expires: 2027-06-19T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://manoelvictord.github.io/mcp-sem-rebinding/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/mcp-sem-rebinding/blob/main/SECURITY.md
