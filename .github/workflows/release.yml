@@ -36,9 +36,11 @@ jobs:
       - name: Publicar release com SBOM
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          EVENTO: ${{ github.event_name }}
         run: |
-          tag="${{ github.ref_name }}"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          tag="$TAG"
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
             echo "dispatch manual: SBOM e atestação gerados, sem publicar release"
             exit 0
           fi

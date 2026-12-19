@@ -16,7 +16,7 @@ Ferramenta real com comando, nunca só menção. Threshold e orçamento são rat
 | SAST | CodeQL security-extended e Semgrep | workflows no CI | SARIF no code scanning |
 | SBOM | Syft SPDX | workflow no CI | artefato de 30 dias |
 | Axe | axe-core com jsdom | `node scripts/axe-check.mjs` | zero critical e serious |
-| Regressão visual | Playwright, 3 viewports | `python scripts/visual_regression.py` | baselines versionadas, tolerância 0,1% |
+| Regressão visual | Playwright, 3 viewports | `python scripts/visual_regression.py` | baselines versionadas, tolerância 2% entre ambientes |
 | Console silencioso | Playwright ouvindo console e pageerror | `python scripts/check_console.py` | zero mensagens nos 3 viewports |
 | Performance | orçamento de bytes da demonstração | `node scripts/perf-budget.mjs` | medido e teto em `scripts/perf-budget.json` |
 | Carga | k6 contra instância local | `k6 run tests/carga.k6.js` | p95 abaixo de 300 ms, erro abaixo de 5% |

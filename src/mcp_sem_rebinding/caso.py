@@ -8,7 +8,7 @@ A validade e conferida por script e workflow agendado de frescor.
 from __future__ import annotations
 
 import json
-from importlib import resources
+from importlib import resources  # nosemgrep: python.lang.compatibility.python37.python37-compatibility-importlib2 -- projeto exige Python 3.12 ou mais novo
 from typing import Any
 
 
