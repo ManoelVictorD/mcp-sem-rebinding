@@ -71,6 +71,8 @@ def main() -> int:
         servidor.shutdown()
     if falhas:
         print("visual_regression FALHOU: " + "; ".join(falhas))
+        for falha in falhas:
+            print(f"::error::{falha}")
         return 1
     print("visual_regression OK: 3 viewports dentro da tolerancia")
     return 0

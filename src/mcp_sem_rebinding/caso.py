@@ -8,6 +8,7 @@ A validade e conferida por script e workflow agendado de frescor.
 from __future__ import annotations
 
 import json
+
 # Projeto exige Python 3.12 ou mais novo: importlib.resources e nativo.
 from importlib import resources  # nosemgrep
 from typing import Any
