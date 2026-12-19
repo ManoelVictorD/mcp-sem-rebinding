@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   issues: write
@@ -26,5 +29,6 @@ jobs:
         with:
           target: https://manoelvictord.github.io/mcp-sem-rebinding/
           artifact_name: zap-baseline-report
-          fail_action: false
+          fail_action: true
+          rules_file_name: '.zap/rules.tsv'
           allow_issue_writing: false

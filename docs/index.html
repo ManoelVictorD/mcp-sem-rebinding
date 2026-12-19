@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mcp-sem-rebinding: a fechadura da porta local do seu servidor MCP</title>
 <meta name="description" content="Servidor MCP local endurecido contra DNS rebinding: Host e Origin conferidos, token do dono em tempo constante, CORS negado, teto de corpo e timeout.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="mcp-sem-rebinding: a fechadura da porta local do seu servidor MCP">
+<meta property="og:description" content="Servidor MCP local endurecido contra DNS rebinding: Host e Origin conferidos, token do dono em tempo constante, CORS negado.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="a11y-elevacao.css">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="aneis" aria-hidden="true"><span></span><span></span><span></span><span class="miolo"></span></div>
   <div>
@@ -18,7 +24,7 @@
     <p class="caso" id="caso-linha">Caso de referência: CVE-2026-95855, CircleCI MCP. Base versionada 2026.12.19, válida até 18/01/2027.</p>
   </div>
 </header>
-<main>
+<main id="conteudo">
   <section class="cartao" aria-labelledby="titulo-simulador">
     <h2 id="titulo-simulador">Simule a porta</h2>
     <p>Monte uma requisição hipotética e veja o veredito na mesma ordem do servidor: método e CORS, Host, Origin, token e corpo. Nenhum token de verdade entra nesta página.</p>

@@ -1,5 +1,7 @@
 # mcp-sem-rebinding: a fechadura da porta local do seu servidor MCP
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual-baselines/desktop.png)
+
 Servidor MCP local endurecido por construção contra DNS rebinding. Transporte stdio por padrão, sem rede. Transporte HTTP opcional somente em loopback, com validação estrita de Host e Origin, token do dono com comparação em tempo constante, CORS negado por padrão, teto de corpo, timeout e auditoria sem segredo.
 
 Demonstração: https://manoelvictord.github.io/mcp-sem-rebinding/

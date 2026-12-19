@@ -59,6 +59,7 @@ jobs:
           python scripts/check_frescor.py
           python scripts/sync_demo_data.py --check
           python scripts/ia_adversarial_check.py
+          python scripts/teclado-check.py
 
   gitleaks:
     name: gitleaks (segredos, histórico completo)

@@ -4,3 +4,6 @@ button, input, select { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none; transition: none; scroll-behavior: auto; }
 }
+.skip-link { position: absolute; left: -9999px; top: 0; padding: 0.6rem 1rem; background: #111827; color: #fff; z-index: 9999; }
+.skip-link:focus { left: 0; }
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
