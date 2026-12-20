@@ -77,7 +77,7 @@
   <section class="cartao" aria-labelledby="titulo-uso">
     <h2 id="titulo-uso">Como usar</h2>
     <p>Por padrão o servidor fala stdio, sem rede. O HTTP local é opcional e só sobe com token do dono no ambiente:</p>
-    <pre><code>mcp-sem-rebinding --gerar-token
+    <pre tabindex="0" role="region" aria-label="Comandos de partida do servidor, região rolável"><code>mcp-sem-rebinding --gerar-token
 MCP_SEM_REBINDING_TOKEN=seu-token mcp-sem-rebinding --transport streamable-http --port 8765</code></pre>
     <p>Ferramentas de exemplo seguras: consultar valores públicos versionados, eco validado, simulação da porta, explicação do caso, saúde do transporte e auditoria. Nenhuma executa comando, lê arquivo arbitrário ou acessa rede.</p>
     <p><a href="https://github.com/ManoelVictorD/mcp-sem-rebinding">Código, testes e modelo de ameaças no GitHub</a></p>

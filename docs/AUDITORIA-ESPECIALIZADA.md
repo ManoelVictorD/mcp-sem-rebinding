@@ -42,3 +42,28 @@ Tentativas de desprova: Host em forma decimal e hexadecimal, Origin com lista, t
   provando o mesmo ambiente de renderização.
 - Baselines de tablet e mobile atualizadas para as capturas revistas.
   Tolerância de 2% e script de regressão sem alteração.
+
+## Correção 2026-12-20 (AUD-04, classe F96)
+
+- HEAD base auditado: `671884ab21939e76b35f7639ef29260ff1ec7b31`.
+- Erro provado na página viva pela auditoria especializada de 20/12/2026
+  05:30: axe serious `scrollable-region-focusable` (1 nó) no tablet-768
+  e no mobile-390. O bloco `pre` de "Como usar" rola na horizontal
+  (`overflow-x: auto`), mas não era focável por teclado, então o fim
+  dos comandos ficava inalcançável para quem navega só com teclado.
+- Correção na causa, sem exceção de regra do axe: o `pre` virou região
+  rolável focável e nomeada (`tabindex="0"`, `role="region"`,
+  `aria-label="Comandos de partida do servidor, região rolável"`), com
+  foco visível pelo `:focus-visible` de `docs/a11y-elevacao.css`.
+- Regressão nomeada pelo erro:
+  `tests/test_regressao_scrollable_region_focusable_2026_12_20.py`.
+- Re-verificação servindo `docs/` localmente nos 3 tamanhos (desktop
+  1440, tablet 768, mobile 390): axe zero violações, console zero,
+  overflow horizontal zero, screenshots olhados sem sobreposição, corte
+  ou fora de card. No tablet-768 (scrollWidth 820 > clientWidth 686) e
+  no mobile-390 (820 > 308) o `pre` segue rolável, recebe foco e rola
+  com a seta do teclado (scrollLeft 0 para 40). Suíte local completa
+  verde.
+- Vereditos AUD-01 a AUD-09 (baseline A98 a A106) mantidos PASSA, com
+  AUD-04 re-provado depois da correção e AUD-09 refeito sobre a
+  evidência nova.
