@@ -3,3 +3,102 @@
 Para quem roda servidor MCP local com transporte HTTP e quer a porta conferida por construção, sem montar proxy nem confiar que loopback basta. Dor real: site qualquer no navegador do dono alcançando ferramenta local por DNS rebinding, como no caso CVE-2026-95855.
 
 Promessa: nenhuma requisição HTTP chega a uma ferramenta sem Host de loopback exato, Origin conferida, token do dono em tempo constante, CORS negado, teto de corpo e timeout. Gratuito, aberto, MIT, sem conta e sem telemetria.
+
+## ESP-01 Produto: práticas de 19 a 25/12/2026 (passada de 25/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem amostra, usuário ou métrica afirmada. Medição é local quando existir, sem telemetria de terceiros.
+
+### Feature toggles com ciclo de vida
+
+Fonte: Hodgson e Fowler, Feature Toggles. Todo toggle admitido tem tipo, dono, prazo ou condição de remoção e teste nos dois estados; experimento só liga com hipótese e métrica de guarda registradas antes.
+
+| Toggle | Tipo | Dono | Remoção | Teste nos dois estados |
+|---|---|---|---|---|
+| transporte HTTP opcional | permissão | mantenedor | sem remoção, stdio continua padrão sem rede | HTTP ligado só em loopback conferido e desligado sem porta |
+| limites MCP_SEM_REBINDING_CORPO_MAXIMO e TIMEOUT | ops | mantenedor | sem remoção, tetos revisados com teste de abuso | valor baixo corta e valor padrão atende, teste nos dois estados |
+
+### Árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): requisições HTTP a servidor MCP local só chegando a ferramenta com Host de loopback exato, Origin conferida e token do dono. Definição registrada sem telemetria coletada hoje; medição local, sem inventar dado.
+
+Oportunidades a partir da dor real:
+- site qualquer no navegador do dono alcança ferramenta local por DNS rebinding
+- loopback sozinho é tratado como prova de origem
+- token comparado sem tempo constante vaza por temporização
+- corpo gigante e requisição lenta prendem o servidor local
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| stdio por padrão sem rede e HTTP opcional só em loopback com Host, Origin, token, CORS negado, teto e timeout | adotada | porta conferida por construção |
+| confiar que loopback basta | descartada | é exatamente a falha do rebinding |
+| proxy genérico montado à mão | descartada | cada dono remontaria a fechadura errada |
+| CORS aberto para facilitar integração | descartada | abre a porta para site qualquer |
+
+Hipótese e teste de suposição com limiar antes de construir: verificar_requisicao com cabeçalhos hipotéticos faz o dono entender o veredito antes de expor HTTP. Teste: simulação de Host forjado e de requisição legítima; limiar hipotético de explicar os dois vereditos sem token de verdade. Sem amostra coletada.
+
+### Kano (hipótese, sem amostra)
+
+Classificação hipotética nas classes obrigatória, desempenho, atrativa, indiferente e reversa, sem questionário aplicado e sem coeficiente inventado. Regra de decisão: obrigatória incompleta reprova lançamento; indiferente e reversa só permanecem ou são recusadas com a justificativa registrada.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| stdio por padrão, sem rede | obrigatória | porta fechada é o padrão seguro |
+| Host de loopback exato e Origin conferida no HTTP | obrigatória | é a fechadura contra rebinding |
+| token do dono com comparação em tempo constante | desempenho | comparação firme sem vazar por tempo |
+| teto de corpo e timeout configuráveis | desempenho | limite fino segura abuso sem travar uso |
+| verificar_requisicao explicando veredito com cabeçalho hipotético | atrativa | aprende a porta sem expor token |
+| auditoria das decisões da porta sem segredo | atrativa | prova bloqueio sem vazar credencial |
+| eco_validado com resumo SHA-256 | indiferente | controle ajuda pouco na porta; mantido como ferramenta de conferência |
+| consultar_valor_publico por chave fechada | indiferente | valor público não decide a porta; mantido com justificativa |
+| CORS liberado por padrão | reversa | abre para site qualquer; recusado |
+| aceitar Host qualquer em rede local | reversa | anula a conferência de loopback; recusado |
+
+### CD3: custo de atraso dividido pela duração
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto, unidade relativa de 1 a 10, sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão; dependência obrigatória e item de data fixa não são substituídos pela razão.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| casos de Host forjado novos com teste por forma | 8 | 1 | 8,00 |
+| checklist de exposição HTTP para revisão antes de ligar | 6 | 1 | 6,00 |
+| guia de migração de servidor HTTP local existente para a porta | 9 | 2 | 4,50 |
+| exemplo de integração com cliente MCP comum conferido | 7 | 2 | 3,50 |
+| relatório de decisões da porta exportável sem segredo | 5 | 2 | 2,50 |
+
+### Pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, cada uma convertida em mitigação, sinal de alerta precoce ou decisão registrada, com dono:
+
+- Causa: dono liga HTTP e expõe além do loopback achando que o token basta. Resposta: mitigação: HTTP só em loopback por construção e aviso no guia; dono: mantenedor.
+- Causa: forma nova de Host forjado passa pela conferência. Resposta: sinal precoce: dezenas de formas testadas no CI; decisão: forma nova entra com teste; dono: mantenedor.
+- Causa: token vaza em log de auditoria. Resposta: mitigação: auditoria sem segredo e verificar_requisicao sem token de verdade; dono: mantenedor.
+- Causa: CORS negado quebra integração legítima e o dono desliga a porta. Resposta: sinal precoce: preflight recusado registrado; decisão: guia de integração sem abrir CORS; dono: mantenedor.
+- Causa: timeout curto corta ferramenta lenta legítima. Resposta: mitigação: limite configurável declarado; dono: mantenedor.
+
+### Mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e evidência observável. O quadrante importante e sem evidência é testado primeiro; opinião sem observação conta como ausência de evidência.
+
+| Suposição | Tipo | Importância | Evidência | Teste do quadrante importante sem evidência | Decisão registrada |
+|---|---|---|---|---|---|
+| dono de servidor local quer porta pronta, não montar proxy | desejabilidade | alta | baixa | guia seguido até a primeira requisição conferida | perseverar se a porta subir sem atalho |
+| Host exato e Origin conferida barram rebinding | viabilidade | alta | média | suíte de rebinding e Host forjado no CI | perseverar com bloqueio provado |
+| stdio por padrão não atrapalha o uso comum | factibilidade | média | média | cliente MCP comum conectado por stdio | HTTP opcional só para quem precisa |
+| explicar veredito ajuda a configurar sem medo | desejabilidade | média | baixa | simulação de Host forjado lida por pessoa nova | manter explicação se for entendida |
+| teto e timeout seguram corpo gigante e lentidão | viabilidade | média | média | corpo grande e requisição lenta plantados | perseverar com corte provado |
+| auditoria sem segredo basta para revisar bloqueio | factibilidade | média | baixa | decisões da porta lidas sem token | perseverar sem registrar segredo |
+
+### Mapa de impacto
+
+Objetivo mensurável no centro, atores que podem ajudar ou bloquear, impacto como mudança de comportamento observável, entregável ligado a impacto nomeado e suposição testável, sem entrega órfã. Fonte: Gojko Adzic, Impact Mapping. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento.
+
+Objetivo: requisições HTTP a servidor MCP local só chegando a ferramenta com Host de loopback exato, Origin conferida e token do dono.
+
+| Ator | Impacto (comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| dono do servidor MCP local | liga HTTP só com a porta conferida | Host, Origin, token, CORS negado, teto e timeout | porta pronta muda o hábito de expor |
+| site malicioso | não alcança ferramenta local pelo navegador do dono | conferência de Host de loopback exato | rebinding barrado na porta |
+| mantenedor | adiciona forma de Host forjado sempre com teste | suíte de dezenas de formas no CI | forma nova vira regressão |
+| auditor | revisa decisões da porta sem ver segredo | consultar_auditoria sem segredo | registro sem credencial sustenta revisão |
