@@ -12,7 +12,7 @@ from mcp_sem_rebinding import rate_limit
 from mcp_sem_rebinding.guard import ConfigTransporte, avaliar_requisicao
 from mcp_sem_rebinding.middleware import PortaLoopback
 
-TOKEN = "token-do-dono-bem-comprido-29-12-2026"
+TOKEN = "token-do-dono-bem-comprido-29-12-2026"  # noqa: S105 token fictício de teste
 
 
 def config() -> ConfigTransporte:
