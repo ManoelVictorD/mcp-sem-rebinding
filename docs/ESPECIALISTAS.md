@@ -45,3 +45,24 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `d825f41da0fd7fd51ff
 ## ESP-01 Produto, passada de 28/12/2026
 
 Base relida no remoto antes da edição: `46ca724970e8` (`46ca724970e8759bfe7de13ab916dfb788a41546`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, as quatro perguntas abertas, critério para resposta inválida, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Porta de loopback, passada de 29/12/2026 (ESP-08 a ESP-14)
+
+Base relida: `17fb5e2a99c2bf595327608a90719a4f1471dc51`. A pergunta desta
+passada foi se a fechadura aguenta disputa e forja ao mesmo tempo.
+
+ESP-08 N/A: nenhum Electron, nenhuma janela, nenhum preload; o transporte é
+stdio por padrão e HTTP opcional em loopback. ESP-09 N/A: sem firmware ou
+dispositivo, nada de energia, rede de aparelho ou senha de fábrica. ESP-10
+PASSA: capacidade da porta declarada em `docs/SLO.md` com limite por
+ferramenta, corpo com teto e timeout fechado; PodDisruptionBudget N/A sem
+Kubernetes no repositório. ESP-11 PASSA: 24 chamadas paralelas contra o
+limite já cheio são todas recusadas sem travar outra ferramenta, e Host
+duplicado na mesma requisição morre no middleware com 400 antes de alcançar
+o aplicativo, que é a poluição de parâmetro desta superfície. ESP-12
+PASSA: token de outro dono recebe 401 com Host e Origin corretos, o token
+do dono passa, e a release tem verificação em `SECURITY.md`. ESP-13 PASSA:
+retenção da auditoria por resumo e ausência de risco alto em `PRIVACY.md`.
+ESP-14 PASSA: caso de uso do dono com fluxo legítimo, alternativo sem
+Origin e exceção de Host e Origin forjados, em
+`tests/test_esp08_14_20261229.py`.

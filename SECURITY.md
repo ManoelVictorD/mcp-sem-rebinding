@@ -13,3 +13,12 @@ Servidor MCP local: stdio sem rede por padrão, HTTP somente loopback com Host, 
 ## Versões suportadas
 
 A versão mais recente publicada a partir da branch main recebe correção. Versão antiga não recebe backport.
+
+## Integridade da fechadura publicada (29/12/2026, SSDF PS.2)
+
+A release publica `sbom.spdx.json` com atestação de proveniência gerada no
+workflow. Verificação de quem instala:
+`gh attestation verify sbom.spdx.json --repo ManoelVictorD/mcp-sem-rebinding`.
+Atestação que não confere, artefato que não entra na máquina do dono. A
+revisão do processo de assinatura acompanha a rotação de especialistas,
+conferindo permissões e assunto atestado.
