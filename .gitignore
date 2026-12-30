@@ -14,3 +14,8 @@ venv/
 node_modules/
 sbom.spdx.json
 semgrep.sarif
+
+# Ambiente local nunca vai para o repositorio; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example
