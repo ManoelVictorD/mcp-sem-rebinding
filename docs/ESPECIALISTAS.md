@@ -66,3 +66,7 @@ retenção da auditoria por resumo e ausência de risco alto em `PRIVACY.md`.
 ESP-14 PASSA: caso de uso do dono com fluxo legítimo, alternativo sem
 Origin e exceção de Host e Origin forjados, em
 `tests/test_esp08_14_20261229.py`.
+
+## ESP-01 Produto, passada de 30/12/2026
+
+Base relida no remoto antes da edição: `e87bdf0ebd08` (`e87bdf0ebd089dc3382c7d079076cd1126e0f249`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: análise conjunta de escolha com atributos e níveis reais deste produto, perfis completos combinados, proibição declarada antes de montar os perfis, tarefa de escolha com opção de não escolher nenhum, hipótese registrada antes da coleta, amostra alvo declarada como estimativa, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo e teste real de compra. Registro declarado NÃO executado e sem coleta até rodar; nenhum número, demanda, preferência ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
