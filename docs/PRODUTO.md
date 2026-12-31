@@ -128,3 +128,32 @@ Hipótese declarada antes da coleta: a conferência do servidor que a pessoa já
 Amostra alvo: estimativa de planejamento: 25 pessoas válidas do perfil acima, antes de ler qualquer utilidade. É estimativa de planejamento declarada como estimativa, não contagem de gente já ouvida.
 Leitura, só depois da coleta: utilidades parciais por nível de cada atributo e importância relativa de cada atributo calculadas das escolhas, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com custo de construir e manter cada nível e com teste real de compra, porque escolha declarada em tarefa não é compra.
 Registro: análise NÃO executada até 30/12/2026, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+## Priorização MoSCoW por prazo fixo, 31/12/2026
+
+Prazo fechado nomeado: o servidor MCP local endurecido contra DNS rebinding pronto para o dono rodar, com transporte padrão sem rede e HTTP opcional conferido, fechado em três semanas contadas da abertura do ciclo de entrega. A data desse marco não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada aqui como fato: o marco é a entrega do próprio produto, e a classificação vale para esse prazo.
+
+Repartição do esforço do prazo: Must Have com 56 por cento, abaixo do teto de sessenta por cento; Should Have com 24 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+### Must Have, sem o qual a entrega não sai neste prazo
+
+- transporte padrão por entrada e saída local, sem escuta de rede, e HTTP somente em loopback quando ligado: sem essa base a ferramenta local nasce exposta, e a fechadura perde o sentido antes de começar.
+- validação estrita de Host e de Origin em toda requisição HTTP, recusando nome externo e forma disfarçada antes da ferramenta: é essa conferência que barra o site qualquer falando com o servidor local pelo navegador do dono.
+- token do dono comparado em tempo constante, com CORS negado por padrão e teto de corpo com tempo limite: sem token bem comparado e sem teto, a porta conferida ainda aceita abuso de quem alcança o loopback.
+
+### Should Have, importante e cortável se o prazo apertar
+
+- proteção anti rebinding do SDK declarada de forma explícita na configuração: padrão implícito desliga a conferência por compatibilidade, e declarar fecha a brecha silenciosa.
+- auditoria das recusas sem registrar segredo nem token: mostra a tentativa de ataque ao dono, sem criar novo vazamento no registro.
+
+### Could Have, contingência em torno de vinte por cento do esforço
+
+- suíte de Host forjado rodada contra o servidor do próprio dono com relatório entregue: prova a fechadura no ambiente real e cabe na folga de contingência do ciclo.
+- transporte recomendado declarado por cenário de uso no guia do dono: ajuda a escolher sem enfraquecer o padrão, embora o padrão seguro já proteja.
+
+### Won't Have this time, exclusão registrada para este prazo
+
+- escuta HTTP em endereço externo da rede local ou da internet: exclusão registrada para este prazo: abrir para fora do loopback muda o modelo de ameaça inteiro e exigiria outro desenho de autenticação.
+- aceite de Origin qualquer para facilitar integração com página de terceiro: exclusão registrada para este prazo: Origin liberada é a porta do rebinding reaberta, e conveniência não paga esse risco.
+
+Atalho de integração que peça afrouxar Host ou Origin fica fora até o marco, porque o escopo cede e o prazo fechado não negocia com a fechadura. Troca de categoria só com registro datado aqui, e exclusão registrada não volta por pedido informal.
