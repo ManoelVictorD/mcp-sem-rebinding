@@ -157,3 +157,43 @@ Repartição do esforço do prazo: Must Have com 56 por cento, abaixo do teto de
 - aceite de Origin qualquer para facilitar integração com página de terceiro: exclusão registrada para este prazo: Origin liberada é a porta do rebinding reaberta, e conveniência não paga esse risco.
 
 Atalho de integração que peça afrouxar Host ou Origin fica fora até o marco, porque o escopo cede e o prazo fechado não negocia com a fechadura. Troca de categoria só com registro datado aqui, e exclusão registrada não volta por pedido informal.
+
+## Pontuação RICE e OKR, 01/01/2027
+
+### Pontuação RICE das iniciativas candidatas (A198)
+
+Servidor local que escuta HTTP sem conferir Host e Origin pode ser alcançado por qualquer site aberto no navegador do dono. As candidatas foram ordenadas por prova da fechadura no ambiente real e por cobertura das formas de forjar a requisição.
+
+Período nomeado: trimestre. Alcance em servidores locais estimados no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| exportação da auditoria de recusas sem segredo, para o dono revisar tentativas | 350 | 1 | 80 por cento | 0,5 | 560 |
+| formas novas de Host e Origin forjados a partir de casos públicos, com recusa provada | 520 | 2 | 50 por cento | 1 | 520 |
+| suíte de Host forjado rodada contra o servidor do próprio dono, com relatório entregue | 480 | 2 | 80 por cento | 1,5 | 512 |
+| guia de transporte por cenário de uso, declarando quando HTTP nem deve ligar | 600 | 0,5 | 80 por cento | 0,5 | 480 |
+| verificador somente leitura da configuração de outro servidor MCP local | 700 | 2 | 50 por cento | 2 | 350 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- exportação da auditoria de recusas sem segredo, para o dono revisar tentativas: tentativa de ataque invisível não ensina o dono a endurecer o resto.
+- formas novas de Host e Origin forjados a partir de casos públicos, com recusa provada: fechadura testada só na forma conhecida abre na forma seguinte.
+- suíte de Host forjado rodada contra o servidor do próprio dono, com relatório entregue: prova no ambiente real vale mais que promessa de configuração.
+- guia de transporte por cenário de uso, declarando quando HTTP nem deve ligar: a escolha mais segura muitas vezes é não abrir porta nenhuma.
+- verificador somente leitura da configuração de outro servidor MCP local: dono com vários servidores precisa conferir todos, não só este.
+
+Ordenação resultante: 1º exportação da auditoria de recusas sem segredo, para o dono revisar tentativas (560); 2º formas novas de Host e Origin forjados a partir de casos públicos, com recusa provada (520); 3º suíte de Host forjado rodada contra o servidor do próprio dono, com relatório entregue (512); 4º guia de transporte por cenário de uso, declarando quando HTTP nem deve ligar (480); 5º verificador somente leitura da configuração de outro servidor MCP local (350). Limiar de corte deste ciclo: pontuação de 505 ou mais entra no próximo ciclo, o que seleciona 3 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo (A202)
+
+O objetivo é direto: site qualquer nunca fala com a ferramenta local do dono. Loopback sozinho não cumpre isso, e qualquer atalho que afrouxe Host, Origin ou token reprova o ciclo inteiro, sem meio-termo.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: site qualquer nunca alcança a ferramenta local do dono, com a porta conferida por construção em toda requisição.
+
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje, e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: ferramentas atrás da mesma porta de Host, Origin e token no transporte HTTP. Partida: 6 ferramentas nomeadas, com transporte padrão local sem rede. Meta: 6 de 6 ferramentas atrás da mesma conferência, provadas uma a uma. Evidência: testes por ferramenta com requisição válida e forjada.
+- Resultado-chave 2: formas de Host forjado recusadas antes de qualquer ferramenta responder. Partida: testes de Host forjado em dezenas de formas já rodam no CI. Meta: 50 formas forjadas recusadas e contadas em relatório versionado. Evidência: relatório da suíte com as formas e os vereditos.
+- Resultado-chave 3: escutas fora do loopback e preflights CORS aceitos na versão entregue. Partida: HTTP somente em loopback, CORS negado por padrão e teto de corpo com tempo limite. Meta: 0 escutas fora do loopback e 0 preflights aceitos na verificação da versão. Evidência: verificação de escuta e de CORS registrada por versão.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
